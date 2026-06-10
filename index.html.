@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrinho - Agro Forte, Futuro Sustentável</title>
+    <style>
+        /* Estilos Globais e Identidade Visual (Cores do Agrinho/FAEP) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7faf7;
+            color: #2c3e50;
+            line-height: 1.7;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 0.5rem 0 0 0;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background-color: #114216;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: #ffb300;
+            color: #114216;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            background: white;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 6px solid #2e7d32;
+        }
+
+        h2 {
+            color: #1b5e20;
+            margin-top: 0;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: #2e7d32;
+            margin-top: 1.5rem;
+        }
+
+        p {
+            text-align: justify;
+        }
+
+        /* Destaques de Leitura */
+        .box-destaque {
+            background-color: #e8f5e9;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid #ffb300;
+        }
+
+        /* Galeria de Fotos Realistas */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .gallery-item {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .gallery-item p {
+            padding: 1rem;
+            margin: 0;
+            font-size: 0.9rem;
+            font-style: italic;
+            background-color: #fafafa;
+            text-align: center;
+        }
+
+        /* Seção Interativa: Quiz */
+        .quiz-card {
+            background-color: #fff;
+            border: 2px solid #e8f5e9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-options label {
+            display: block;
+            background: #f9f9f9;
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 1px solid #e0e0e0;
+            transition: background 0.2s;
+        }
+
+        .quiz-options label:hover {
+            background: #f0f7f0;
+        }
+
+        .quiz-options input {
+            margin-right: 10px;
+        }
+
+        .btn-action {
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: background 0.3s;
+            display: block;
+            margin-top: 1rem;
+        }
+
+        .btn-action:hover {
+            background-color: #1b5e20;
+        }
+
+        #resultado-quiz {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 6px;
+            font-weight: bold;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: #114216;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #ffb300;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Agrinho: Agro Forte, Futuro Sustentável</h1>
+        <p>O Equilíbrio Essencial entre a Produção e o Meio Ambiente</p>
+    </header>
+
+    <nav>
+        <a href="#faep">A FAEP e o Agrinho</a>
+        <a href="#equilibrio">Produção vs. Ambiente</a>
+        <a href="#agrotoxicos">Uso de Agrotoxicos</a>
+        <a href="#fotos">Fotos do Campo</a>
+        <a href="#jogos">Quiz Interativo</a>
+    </nav>
+
+    <div class="container">
+
+        <section id="faep">
+            <h2>A FAEP e a Origem do Agrinho</h2>
+            <p>O Programa Agrinho é a maior iniciativa de responsabilidade social do **Sistema FAEP/SENAR-PR** (Federação da Agricultura do Estado do Paraná). Criado com o objetivo de incentivar a prática pedagógica voltada para a sustentabilidade, o programa leva informações sobre cidadania, meio ambiente e produção para milhares de alunos das redes pública e privada todos os anos.</p>
+            <p>A FAEP acredita que a transformação social começa na escola. Ao conectar a realidade do campo com a educação urbana, o Agrinho desenvolve o pensamento crítico dos estudantes, mostrando que o campo e a cidade dependem um do outro para prosperar de forma ética e sustentável.</p>
+            
+            <div class="box-destaque">
+                <strong>O Papel da FAEP:</strong> Além de educar, a FAEP representa os produtores rurais paranaenses, incentivando o uso de tecnologias que poupam recursos naturais, geram empregos e mantêm o Brasil como uma das maiores potências agrícolas sustentáveis do mundo.
+            </div>
+        </section>
+
+        <section id="equilibrio">
+            <h2>Agro Forte: O Equilíbrio entre o Campo e a Natureza</h2>
+            <p>Antigamente, pensava-se que para produzir mais alimento era necessário desmatar mais terras. Hoje, o conceito de <strong>Agro Forte e Futuro Sustentável</strong> prova o contrário: por meio da ciência, conseguimos aumentar drasticamente a produtividade protegendo os ecossistemas.</p>
+            <p>O produtor rural moderno atua como um guardião da natureza através de práticas regulamentadas por lei, como as Áreas de Preservação Permanente (APPs) e as Reservas Legais. O Brasil possui um dos códigos florestais mais rigorosos do planeta, obrigando o agricultor a preservar parte de sua propriedade.</p>
+            
+            <h3>Exemplos práticos de equilíbrio:</h3>
+            <ul>
+                <li><strong>Plantio Direto:</strong> Cultivar sobre os restos da colheita anterior, protegendo o solo contra erosões e mantendo a água na terra.</li>
+                <li><strong>Rotação de Culturas:</strong> Alternar o tipo de planta (como soja e milho) para que o solo recupere seus nutrientes naturalmente.</li>
+                <li><strong>Drones e Agricultura de Precisão:</strong> Mapear a fazenda por satélite para aplicar insumos apenas onde a planta realmente precisa, evitando desperdícios.</li>
+            </ul>
+        </section>
+
+        <section id="agrotoxicos">
+            <h2>Leitura Crítica: O Uso Consciente de Agrotóxicos</h2>
+            <p>Os agrotóxicos, tecnicamente chamados de <strong>defensivos agrícolas</strong> ou fitossanitários, são produtos químicos ou biológicos utilizados para proteger as lavouras contra ataques de pragas (insetos), doenças (fungos) e plantas daninhas. Sem eles, estima-se que a produção global de alimentos cairia pela metade, gerando crises de fome e alta nos preços.</p>
+            <p>Porém, o grande desafio da sustentabilidade é o seu **uso correto e controlado**. O uso indiscriminado pode contaminar lençóis freáticos, prejudicar insetos polinizadores (como as abelhas) e afetar a saúde dos trabalhadores rurais e consumidores.</p>
+
+            <div class="box-destaque">
+                <h3>⚠️ As Soluções para o Uso Seguro:</h3>
+                <p><strong>1. Receituário Agronômico:</strong> Nenhum produtor pode comprar agrotóxico sem a receita de um Engenheiro Agrônomo, que dita a dose exata.</p>
+                <p><strong>2. Tecnologia de Aplicação:</strong> Uso de bicos especiais nas máquinas e sensores meteorológicos para garantir que o produto não seja levado pelo vento (fenômeno conhecido como <i>deriva</i>).</p>
+                <p><strong>3. EPI (Equipamento de Proteção Individual):</strong> O uso obrigatório de macacão, luvas, máscaras e viseiras pelos aplicadores para garantir segurança total à saúde humana.</p>
+                <p><strong>4. Devolução de Embalagens Vazias:</strong> O Brasil é líder mundial na reciclagem dessas embalagens através do sistema Campo Limpo, evitando o descarte incorreto na natureza.</p>
+                <p><strong>5. Controle Biológico:</strong> A substituição gradual de químicos por inimigos naturais (como micro-organismos e vespas benéficas que atacam as lagartas), reduzindo os impactos ambientais.</p>
+            </div>
+        </section>
+
+        <section id="fotos">
+            <h2>O Campo Real em Imagens</h2>
+            <p>Imagens reais que demonstram o dia a dia da harmonia, tecnologia e responsabilidade no agronegócio:</p>
+            
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad49f?w=600" alt="Tecnologia no campo">
+                    <p>Monitoramento tecnológico da lavoura: economia de recursos através do monitoramento preciso.</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1592417817098-8f3d6eb18865?w=600" alt="Análise de folha">
+                    <p>Pesquisa biológica: identificando pragas antes de decidir a melhor forma de manejo sustentável.</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1605000797499-95a51c7769ae?w=600" alt="Solo protegido">
+                    <p>Plantio inteligente e preservação de matas ciliares ao fundo, protegendo os rios.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="jogos">
+            <h2>Jogo do Conhecimento: Desafio Agrinho</h2>
+            <p>Responda às questões abaixo para testar seus conhecimentos sobre o equilíbrio entre produção e ecologia:</p>
+            
+            <div class="quiz-card">
+                <p><strong>1) Qual instituição do Paraná é a criadora e responsável pelo Programa Agrinho?</strong></p>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q1" value="errado"> Ministério do Turismo</label>
+                    <label><input type="radio" name="q1" value="certo"> Sistema FAEP/SENAR-PR</label>
+                    <label><input type="radio" name="q1" value="errado"> Secretaria de Aviação</label>
+                </div>
+            </div>
+
+            <div class="quiz-card">
+                <p><strong>2) O que é o Controle Biológico nas plantações?</strong></p>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q2" value="errado"> Usar aviões para jogar mais produtos químicos fortes nas plantas.</label>
+                    <label><input type="radio" name="q2" value="errado"> Regar as plantas apenas no período da noite.</label>
+                    <label><input type="radio" name="q2" value="certo"> Usar inimigos naturais (como insetos benéficos ou fungos) para combater pragas.</label>
+                </div>
+            </div>
+
+            <div class="quiz-card">
+                <p><strong>3) O que o Brasil faz com a grande maioria das embalagens vazias de defensivos?</strong></p>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q3" value="certo"> Recolhe e recicla através do sistema de logística reversa (Líder Mundial).</label>
+                    <label><input type="radio" name="q3" value="errado"> Enterra no próprio solo da fazenda.</label>
+                    <label><input type="radio" name="q3" value="errado"> Descarta em rios ou queima a céu aberto.</label>
+                </div>
+            </div>
+
+            <button class="btn-action" onclick="calcularResultado()">Enviar Respostas do Quiz</button>
+            
+            <div id="resultado-quiz"></div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Projeto Agrinho - Agro Forte, Futuro Sustentável. Desenvolvido para a feira de projetos da FAEP.</p>
+    </footer>
+
+    <script {__security_and_privacy_filter_attributions__}="[]">
+        function calcularResultado() {
+            let acertos = 0;
+            const totalPerguntas = 3;
+            
+            // Validação Pergunta 1
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            // Validação Pergunta 2
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            // Validação Pergunta 3
+            const q3 = document.querySelector('input[name="q3"]:checked');
+
+            // Verificar se respondeu tudo
+            if (!q1 || !q2 || !q3) {
+                const campoResultado = document.getElementById("resultado-quiz");
+                campoResultado.style.display = "block";
+                campoResultado.style.backgroundColor = "#ffffe0";
+                campoResultado.style.color = "#b78103";
+                campoResultado.textContent = "⚠️ Por favor, responda todas as três perguntas antes de enviar!";
+                return;
+            }
+
+            if(q1.value === "certo") acertos++;
+            if(q2.value === "certo") acertos++;
+            if(q3.value === "certo") acertos++;
+
+            const campoResultado = document.getElementById("resultado-quiz");
+            campoResultado.style.display = "block";
+
+            if (acertos === totalPerguntas) {
+                campoResultado.style.backgroundColor = "#e8f5e9";
+                campoResultado.style.color = "#2e7d32";
+                campoResultado.innerHTML = `🎉 Excelente! Você acertou ${acertos} de ${totalPerguntas}. Você é um especialista no Agrinho e no equilíbrio sustentável!`;
+            } else if (acertos > 0) {
+                campoResultado.style.backgroundColor = "#fff3e0";
+                campoResultado.style.color = "#ef6c00";
+                campoResultado.innerHTML = `👍 Bom trabalho! Você acertou ${acertos} de ${totalPerguntas}. Leia os textos acima novamente para gabaritar!`;
+            } else {
+                campoResultado.style.backgroundColor = "#ffebee";
+                campoResultado.style.color = "#c62828";
+                campoResultado.innerHTML = `❌ Você acertou ${acertos} de ${totalPerguntas}. Revise os pontos sobre a FAEP e agrotóxicos e tente de novo!`;
+            }
+            
+            // Rola a página suavemente até o resultado
+            campoResultado.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
